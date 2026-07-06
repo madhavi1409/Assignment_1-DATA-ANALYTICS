@@ -145,26 +145,45 @@ plt.show()
 
 # QUESTION 5 delivery votes
 
-bestseller = (
-    df["Best Seller"]
-    .value_counts()
+df["Best Seller"] = df["Best Seller"].fillna("Normal")
+
+
+df["Best Seller"] = df["Best Seller"].replace({
+    "NOT eligible for coupons": "Normal",
+    "Recommended": "Normal",
+    "Signature": "Normal",
+    "Chef Special": "CHEF'S SPECIAL",
+    "Must Try": "MUST TRY",
+    "Bestseller": "BESTSELLER"
+})
+allowed = ["BESTSELLER", "MUST TRY", "CHEF'S SPECIAL", "Normal"]
+
+df["Best Seller"] = df["Best Seller"].apply(
+    lambda x: x if x in allowed else "Normal"
 )
 
-print("\nBest Seller Categories")
+bestseller = df["Best Seller"].value_counts()
+
 print(bestseller)
 
-plt.figure(figsize=(7,7))
+plt.figure(figsize=(8,8))
+
+colors = ["#4E79A7", "#F28E2B", "#59A14F", "#E15759"]
 
 plt.pie(
-    bestseller,
+    bestseller.values,
     labels=bestseller.index,
     autopct="%1.1f%%",
-    startangle=90
+    startangle=90,
+    colors=colors,
+    explode=[0.03]*len(bestseller)
 )
 
 plt.title("Best Seller Categories")
 
-plt.savefig("Q5_BestSeller_Percentage.png")
+plt.tight_layout()
+
+plt.savefig("Q5_BestSeller_Percentage.png", dpi=300)
 
 plt.show()
 

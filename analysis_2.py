@@ -1,9 +1,12 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-df = pd.read_csv("zomato_dataset.csv",encoding='latin1')
-print("dataset loade successfully")
+df = pd.read_csv("zomato_dataset.csv",encoding="latin1")
+df.columns = df.columns.str.strip()
+print(df.columns)
+print("dataset loaded successfully")
 
+print(df.columns.tolist())
 # QUESTION 6 restaurants present in each city
 
 
